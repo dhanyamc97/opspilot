@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpsPilot - Incident Form</title>
+</head>
+<body>
+    <h1>{{ page_title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Incident</button>
+    </form>
+
+    <a href="{% url 'incident_list' %}">Back to Dashboard</a>
+</body>
+</html>

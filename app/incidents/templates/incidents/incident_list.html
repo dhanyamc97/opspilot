@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpsPilot - Incident Dashboard</title>
+</head>
+<body>
+    <h1>OpsPilot Incident Management</h1>
+
+    <p>Total: {{ total }}</p>
+    <p>Open: {{ open_count }}</p>
+    <p>Investigating: {{ investigating_count }}</p>
+    <p>Resolved: {{ resolved_count }}</p>
+
+    <a href="{% url 'incident_create' %}">Create Incident</a>
+
+    <hr>
+
+    {% for incident in incidents %}
+        <h3>
+            <a href="{% url 'incident_detail' incident.pk %}">
+                #{{ incident.id }} - {{ incident.title }}
+            </a>
+        </h3>
+
+        <p>Priority: {{ incident.get_priority_display }}</p>
+        <p>Status: {{ incident.get_status_display }}</p>
+        <p>Created: {{ incident.created_at }}</p>
+
+        <hr>
+    {% empty %}
+        <p>No incidents found.</p>
+    {% endfor %}
+</body>
+</html>

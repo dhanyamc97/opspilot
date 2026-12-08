@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpsPilot - Incident Details</title>
+</head>
+<body>
+    <h1>Incident #{{ incident.id }}</h1>
+
+    <h2>{{ incident.title }}</h2>
+
+    <p>Priority: {{ incident.get_priority_display }}</p>
+    <p>Status: {{ incident.get_status_display }}</p>
+    <p>Description: {{ incident.description }}</p>
+    <p>Investigation Notes: {{ incident.notes }}</p>
+
+    <p>Created: {{ incident.created_at }}</p>
+    <p>Updated: {{ incident.updated_at }}</p>
+
+    <a href="{% url 'incident_update' incident.pk %}">
+        Update Incident
+    </a>
+
+    {% if incident.status != "CLOSED" %}
+        <form method="POST"
+              action="{% url 'incident_close' incident.pk %}">
+            {% csrf_token %}
+            <button type="submit">Close Incident</button>
+        </form>
+    {% endif %}
+
+    <a href="{% url 'incident_list' %}">Back to Dashboard</a>
+</body>
+</html>
